@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="360" viewBox="0 0 1000 360" role="img" aria-labelledby="t d">
+  <title id="t">book_restaurant</title>
+  <desc id="d">Banner: a standing "reserved" table card showing 19:00, a date and a party of two, next to a dinner plate with a fork and a knife.</desc>
+  <defs>
+    <clipPath id="card"><rect x="0" y="0" width="1000" height="360" rx="28"/></clipPath>
+    <style>
+      .serif { font-family: Georgia, 'Noto Serif TC', 'Noto Serif CJK TC', 'Songti TC', 'PMingLiU', serif; }
+      .sans  { font-family: 'Helvetica Neue', Helvetica, Arial, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif; }
+    </style>
+  </defs>
+  <g clip-path="url(#card)">
+    <rect width="1000" height="360" fill="#F7F5EF"/>
+    <circle cx="880" cy="60" r="170" fill="#CFE6DC"/>
+    <circle cx="540" cy="356" r="120" fill="#F8E6B8"/>
+
+    <!-- The dinner plate with a fork and a knife laid on it -->
+    <circle cx="600" cy="270" r="56" fill="#1F3B3A" opacity="0.18" transform="translate(7 9)"/>
+    <circle cx="600" cy="270" r="56" fill="#FFFFFF" stroke="#1F3B3A" stroke-width="4"/>
+    <circle cx="600" cy="270" r="47" fill="none" stroke="#E9B44C" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round"/>
+    <circle cx="600" cy="270" r="38" fill="#F7F5EF" stroke="#1F3B3A" stroke-width="2.5"/>
+    <g transform="rotate(30 600 270)" stroke="#1F3B3A" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M582 236 V254 Q582 266 590 266 Q598 266 598 254 V236" fill="none" stroke-width="3.5"/>
+      <path d="M590 236 V264" fill="none" stroke-width="3.5"/>
+      <path d="M590 268 V306" fill="none" stroke-width="5"/>
+      <path d="M607 236 Q620 250 617 272 H607 Z" fill="#FFFFFF" stroke-width="3.5"/>
+      <rect x="606.5" y="272" width="9" height="34" rx="4.5" fill="#1F3B3A" stroke="none"/>
+    </g>
+
+    <!-- The standing table card, drawn around its own centre and then moved into place -->
+    <g transform="translate(772 176) rotate(-5)">
+      <rect x="-110" y="-108" width="220" height="200" rx="14" fill="#1F3B3A" opacity="0.18" transform="translate(9 10)"/>
+      <path d="M96 -100 L140 -78 L140 104 L96 92 Z" fill="#E9B44C" stroke="#1F3B3A" stroke-width="4" stroke-linejoin="round"/>
+      <rect x="-110" y="-108" width="220" height="200" rx="14" fill="#FFFFFF" stroke="#1F3B3A" stroke-width="4"/>
+      <path d="M-110 -60 V-94 Q-110 -108 -96 -108 H96 Q110 -108 110 -94 V-60 Z" fill="#E86A4F" stroke="#1F3B3A" stroke-width="4"/>
+      <text x="0" y="-76" text-anchor="middle" class="sans" font-size="22" font-weight="700" letter-spacing="6" fill="#FFFFFF">已訂位</text>
+      <text x="0" y="-6" text-anchor="middle" class="serif" font-size="46" font-weight="700" fill="#1F3B3A">19:00</text>
+      <line x1="-88" y1="14" x2="88" y2="14" stroke="#1F3B3A" stroke-width="2" stroke-dasharray="5 6"/>
+      <text x="-88" y="44" class="sans" font-size="15" fill="#5E7472">日期</text>
+      <text x="-44" y="45" class="serif" font-size="20" font-weight="700" fill="#1F3B3A">1/9（六）</text>
+      <text x="-88" y="74" class="sans" font-size="15" fill="#5E7472">人數</text>
+      <text x="-44" y="75" class="serif" font-size="20" font-weight="700" fill="#1F3B3A">2 位</text>
+      <circle cx="80" cy="60" r="17" fill="#CFE6DC" stroke="#1F3B3A" stroke-width="3"/>
+      <path d="M72 60 l6 6 l10 -12" fill="none" stroke="#1F3B3A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <text x="64" y="104" class="sans" font-size="15" font-weight="700" letter-spacing="3" fill="#E86A4F">PYTHON · TKINTER · WINDOWS EXE</text>
+    <text x="62" y="166" class="serif" font-size="46" font-weight="700" fill="#1F3B3A">book_restaurant</text>
+    <text x="64" y="206" class="sans" font-size="21" fill="#5E7472">一鍵訂餐廳：開好訂位頁，備好小抄</text>
+    <g class="sans" font-size="15" font-weight="600">
+      <rect x="64" y="234" width="128" height="34" rx="17" fill="#F6DCD2"/>
+      <text x="128" y="256" text-anchor="middle" fill="#1F3B3A">38 家口袋名單</text>
+      <rect x="204" y="234" width="106" height="34" rx="17" fill="#CFE6DC"/>
+      <text x="257" y="256" text-anchor="middle" fill="#1F3B3A">免安裝 exe</text>
+      <rect x="322" y="234" width="105" height="34" rx="17" fill="#D6E8EE"/>
+      <text x="374.5" y="256" text-anchor="middle" fill="#1F3B3A">不用找連結</text>
+    </g>
+  </g>
+</svg>

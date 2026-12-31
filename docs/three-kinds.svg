@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="330" viewBox="0 0 1000 330" role="img" aria-labelledby="t d">
+  <title id="t">38 家店，三種情況</title>
+  <desc id="d">The 38 restaurants fall into three kinds: 24 have a booking page that gets opened, 2 take bookings in a LINE chat, 12 only take phone calls and get their Google Maps page.</desc>
+  <defs>
+    <style>
+      .serif { font-family: Georgia, 'Noto Serif TC', 'Noto Serif CJK TC', 'Songti TC', 'PMingLiU', serif; }
+      .sans  { font-family: 'Helvetica Neue', Helvetica, Arial, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif; }
+      .title { font-size: 23px; font-weight: 700; fill: #1F3B3A; }
+      .code  { font-size: 15px; fill: #1F3B3A; }
+      .note  { font-size: 15px; fill: #5E7472; }
+      .num   { font-size: 17px; font-weight: 700; fill: #F7F5EF; }
+    </style>
+  </defs>
+
+  <rect width="1000" height="330" rx="28" fill="#F7F5EF"/>
+
+  <text x="50" y="62" class="serif" font-size="30" font-weight="700" fill="#1F3B3A">38 家店，三種情況</text>
+  <text x="50" y="92" class="sans" font-size="17" fill="#5E7472">按下「開始」之後，程式依這家店收訂位的方式做不同的事</text>
+
+  <g>
+    <rect x="50" y="120" width="280" height="170" rx="20" fill="#CFE6DC"/>
+    <circle cx="86" cy="156" r="19" fill="#3E8E7E"/>
+    <text x="86" y="162" text-anchor="middle" class="sans num">24</text>
+    <text x="118" y="164" class="serif title">有訂位網頁</text>
+    <rect x="70" y="190" width="240" height="34" rx="10" fill="#F7F5EF"/>
+    <text x="84" y="212" class="sans code">打開這家店的訂位頁</text>
+    <text x="72" y="258" class="sans note">inline、Google 訂位等五種</text>
+  </g>
+
+  <g>
+    <rect x="360" y="120" width="280" height="170" rx="20" fill="#D6E8EE"/>
+    <circle cx="396" cy="156" r="19" fill="#4E8FA8"/>
+    <text x="396" y="162" text-anchor="middle" class="sans num">2</text>
+    <text x="428" y="164" class="serif title">用 LINE 訂</text>
+    <rect x="380" y="190" width="240" height="34" rx="10" fill="#F7F5EF"/>
+    <text x="394" y="212" class="sans code">打開店家的官方帳號</text>
+    <text x="382" y="258" class="sans note">小抄給一句話，複製貼上</text>
+  </g>
+
+  <g>
+    <rect x="670" y="120" width="280" height="170" rx="20" fill="#F8E6B8"/>
+    <circle cx="706" cy="156" r="19" fill="#E9B44C"/>
+    <text x="706" y="162" text-anchor="middle" class="sans num">12</text>
+    <text x="738" y="164" class="serif title">只能打電話</text>
+    <rect x="690" y="190" width="240" height="34" rx="10" fill="#F7F5EF"/>
+    <text x="704" y="212" class="sans code">打開 Google 地圖</text>
+    <text x="692" y="258" class="sans note">小抄有電話和要講的話</text>
+  </g>
+</svg>

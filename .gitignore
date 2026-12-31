@@ -1,0 +1,7 @@
+logs/
+__pycache__/
+# What the window last chose. It stays on your computer.
+settings.ini
+build/
+dist/
+*.spec
