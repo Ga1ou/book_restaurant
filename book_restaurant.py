@@ -7,6 +7,8 @@ What the script does, in order:
 3. Shows a cheat sheet: what to choose on the page, the phone number, and a ready-made
    sentence for restaurants that take bookings by LINE or by phone, with copy buttons.
 
+   「上一步」 on the cheat sheet goes back to the window, to choose another restaurant or time.
+
 The person does everything on the page and presses the final button. The script does not
 control the browser, does not get around verification, and does not retry for a table.
 """
@@ -199,7 +201,10 @@ def cheat_sheet_steps(restaurant, day, dining_time, party_size):
 
 
 def open_booking(restaurant, day, dining_time, party_size, show_cheat_sheet):
-    """Open the page in the default browser and tell the person what to do there."""
+    """Open the page in the default browser and tell the person what to do there.
+
+    Returns True when the person pressed 「上一步」 on the cheat sheet to choose again.
+    """
     url = booking_url(restaurant, day, dining_time, party_size)
     logger.info("%s (%s, %s): %s people on %s at %s.", restaurant["name"], restaurant["area"],
                 CHANNEL_NAMES[restaurant["channel"]], party_size, day.strftime("%Y/%m/%d"), dining_time)
@@ -211,11 +216,10 @@ def open_booking(restaurant, day, dining_time, party_size, show_cheat_sheet):
         logger.info("Opened in the default browser: %s", url)
     else:
         logger.error("Could not hand the page to a browser. Open it yourself: %s", url)
-    if show_cheat_sheet:
-        from booking_window import show_cheat_sheet as cheat_sheet
-        cheat_sheet(restaurant, cheat_sheet_steps(restaurant, day, dining_time, party_size),
-                    maps_url(restaurant))
-    return True
+    if not show_cheat_sheet:
+        return False
+    from booking_window import show_cheat_sheet as cheat_sheet
+    return cheat_sheet(restaurant, cheat_sheet_steps(restaurant, day, dining_time, party_size), maps_url(restaurant))
 
 
 def print_restaurants():
@@ -272,24 +276,30 @@ def main():
             return 1
     else:
         dining_day = next_dining_day(today)
-    if use_window:
-        from booking_window import ask_booking
-        answer = ask_booking(current_settings(), [day_text(day) for day in days],
-                             days.index(dining_day) if dining_day in days else 0, TIMES, MAX_PARTY_SIZE)
-        if answer is None:
-            logger.info("The window was closed without starting. Nothing was done.")
+    # Once round for each restaurant tried: 「上一步」 on the cheat sheet comes back to the window,
+    # which then shows what was chosen last time.
+    while True:
+        if use_window:
+            from booking_window import ask_booking
+            answer = ask_booking(current_settings(), [day_text(day) for day in days],
+                                 days.index(dining_day) if dining_day in days else 0, TIMES, MAX_PARTY_SIZE)
+            if answer is None:
+                logger.info("The window was closed without starting.")
+                return 0
+            dining_day = days[answer["day_index"]]
+            settings = {"restaurant": answer["restaurant"], "party_size": answer["party_size"],
+                        "dining_weekday": dining_day.weekday(), "dining_time": answer["dining_time"]}
+            apply_settings(settings)
+            write_settings_file(settings)
+        if dining_day not in days:
+            logger.error("%s is not in the next %s days. Choose a nearer day.",
+                         dining_day.strftime("%Y/%m/%d"), BOOKING_DAYS_AHEAD)
+            return 1
+        went_back = open_booking(find_restaurant(RESTAURANT), dining_day, DINING_TIME, PARTY_SIZE,
+                                 show_cheat_sheet=use_window)
+        if not went_back:
             return 0
-        dining_day = days[answer["day_index"]]
-        settings = {"restaurant": answer["restaurant"], "party_size": answer["party_size"],
-                    "dining_weekday": dining_day.weekday(), "dining_time": answer["dining_time"]}
-        apply_settings(settings)
-        write_settings_file(settings)
-    if dining_day not in days:
-        logger.error("%s is not in the next %s days. Choose a nearer day.",
-                     dining_day.strftime("%Y/%m/%d"), BOOKING_DAYS_AHEAD)
-        return 1
-    open_booking(find_restaurant(RESTAURANT), dining_day, DINING_TIME, PARTY_SIZE, show_cheat_sheet=use_window)
-    return 0
+        logger.info("Back to the window to choose again. The page already opened stays open.")
 
 
 if __name__ == "__main__":

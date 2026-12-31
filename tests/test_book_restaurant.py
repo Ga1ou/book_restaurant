@@ -232,8 +232,49 @@ class OpenBookingTest(BookRestaurantTestCase):
     def test_the_page_is_handed_to_the_default_browser(self):
         place = a_restaurant(restaurants.INLINE)
         with mock.patch("book_restaurant.webbrowser.open", return_value=True) as opened:
-            self.assertTrue(book_restaurant.open_booking(place, SATURDAY, "19:00", 2, show_cheat_sheet=False))
+            self.assertFalse(book_restaurant.open_booking(place, SATURDAY, "19:00", 2, show_cheat_sheet=False))
         opened.assert_called_once_with(place["url"] + "?language=zh-tw", new=2)
+
+    def run_with_window(self, answers, sheet_answers):
+        """Run main() with --setup; the two windows answer what the lists say, in turn."""
+        with mock.patch("book_restaurant.webbrowser.open", return_value=True) as opened, \
+                mock.patch("booking_window.ask_booking", side_effect=answers) as asked, \
+                mock.patch("booking_window.show_cheat_sheet", side_effect=sheet_answers) as sheet, \
+                mock.patch.object(sys, "argv", ["book_restaurant.py", "--setup"]), \
+                mock.patch("book_restaurant.date") as today:
+            today.today.return_value = date(2026, 12, 31)
+            exit_code = book_restaurant.main()
+        return exit_code, opened, asked, sheet
+
+    def test_back_on_the_cheat_sheet_returns_to_the_window(self):
+        first = {"restaurant": "de nuit", "party_size": 4, "day_index": 9, "dining_time": "18:30"}
+        second = {"restaurant": "鳥哲 燒物專門店", "party_size": 4, "day_index": 9, "dining_time": "18:30"}
+        exit_code, opened, asked, sheet = self.run_with_window([first, second], [True, False])
+        self.assertEqual(exit_code, 0)
+        self.assertEqual([call.args[0] for call in opened.call_args_list],
+                         ["https://inline.app/booking/denuit/denuit?language=zh-tw",
+                          "https://www.opentable.com.tw/restaurant/profile/178766?covers=4&dateTime=2027-01-09T18%3A30"])
+        self.assertEqual(sheet.call_count, 2)
+        # The window comes back showing what was chosen the first time.
+        settings, day_texts, day_index = asked.call_args_list[1].args[:3]
+        self.assertEqual((settings["restaurant"], settings["party_size"], settings["dining_time"]),
+                         ("de nuit", 4, "18:30"))
+        self.assertEqual(day_texts[day_index], "01/09（週六）")
+        # The file keeps the last choice.
+        self.assertEqual(book_restaurant.read_settings_file()["restaurant"], "鳥哲 燒物專門店")
+
+    def test_cancel_after_going_back_opens_nothing_more(self):
+        first = {"restaurant": "de nuit", "party_size": 2, "day_index": 2, "dining_time": "19:00"}
+        exit_code, opened, asked, sheet = self.run_with_window([first, None], [True])
+        self.assertEqual(exit_code, 0)
+        self.assertEqual(opened.call_count, 1)
+        self.assertEqual(asked.call_count, 2)
+
+    def test_closing_the_cheat_sheet_ends_the_program(self):
+        first = {"restaurant": "de nuit", "party_size": 2, "day_index": 2, "dining_time": "19:00"}
+        exit_code, opened, asked, sheet = self.run_with_window([first], [False])
+        self.assertEqual(exit_code, 0)
+        self.assertEqual((opened.call_count, asked.call_count, sheet.call_count), (1, 1, 1))
 
     def test_no_window_uses_the_settings_file(self):
         book_restaurant.write_settings_file({"restaurant": "de nuit", "party_size": 4, "dining_weekday": 5,

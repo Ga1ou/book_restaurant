@@ -130,7 +130,9 @@ def show_cheat_sheet(restaurant, steps, map_url):
     """A small window that stays on top of the browser: what to do, and copy buttons.
 
     steps: what book_restaurant.cheat_sheet_steps() returns. map_url: the restaurant on Google Maps.
+    Returns True when the person pressed 「上一步」 to choose again, False when they closed the sheet.
     """
+    answer = {"back": False}
     window = tk.Tk()
     window.title("訂位小抄")
     window.configure(bg=PAPER)
@@ -176,16 +178,24 @@ def show_cheat_sheet(restaurant, steps, map_url):
             tk.Label(frame, text=step["note"], bg=CARD, fg=INK, font=SMALL, justify="left", wraplength=400).grid(
                 row=len(step["lines"]), column=0, columnspan=3, sticky="w", padx=14, pady=4)
 
+    def go_back():
+        answer["back"] = True
+        window.destroy()
+
+    # 「上一步」 sits on the left, where people look for the way back; the main button stays on the right.
     buttons = tk.Frame(window, bg=PAPER)
-    buttons.pack(anchor="e", padx=22, pady=(10, 14))
-    tk.Button(buttons, text="在 Google 地圖看這家店", command=lambda: webbrowser.open(map_url, new=2), font=LABEL,
-              bg=SAND, fg=INK, relief="flat", activebackground=SAND, padx=14, pady=5, cursor="hand2").pack(
-        side="left", padx=(0, 10))
+    buttons.pack(fill="x", padx=22, pady=(10, 14))
+    tk.Button(buttons, text="上一步", command=go_back, font=LABEL, bg=SAND, fg=INK, relief="flat",
+              activebackground=SAND, padx=14, pady=5, cursor="hand2").pack(side="left")
     tk.Button(buttons, text="訂好了，關閉小抄", command=window.destroy, font=TEXT, bg=CLAY, fg=PAPER, relief="flat",
-              activebackground=INK, activeforeground=PAPER, padx=22, pady=5, cursor="hand2").pack(side="left")
+              activebackground=INK, activeforeground=PAPER, padx=18, pady=5, cursor="hand2").pack(side="right")
+    tk.Button(buttons, text="看 Google 地圖", command=lambda: webbrowser.open(map_url, new=2), font=LABEL,
+              bg=SAND, fg=INK, relief="flat", activebackground=SAND, padx=14, pady=5, cursor="hand2").pack(
+        side="right", padx=10)
 
     # Sit at the right edge of the screen, on top of the browser.
     window.update_idletasks()
     window.geometry("+%d+%d" % (window.winfo_screenwidth() - window.winfo_width() - 30, 20))
     window.attributes("-topmost", True)
     window.mainloop()
+    return answer["back"]
