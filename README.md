@@ -160,6 +160,17 @@
 - 上次選的餐廳、人數、星期幾、時間記在手機瀏覽器裡，不會離開手機。清除瀏覽資料就沒了。
 - 按鈕打開的訂位頁、LINE、Google 地圖是別人的網站，在那裡填的資料由它們各自處理。
 
+### GitHub Pages 的設定（只要設一次）
+
+在這個 repo 的 Settings → Pages：Source 選「Deploy from a branch」，Branch 選 `main`，按 Save。旁邊的資料夾選哪一個都可以：
+
+| 資料夾選 | 網頁實際在哪 | 短網址 `…/book_restaurant/` |
+| --- | --- | --- |
+| `/ (root)`（現在的設定） | `…/book_restaurant/docs/` | 最上層的 `index.html` 會自動轉到 `docs/` |
+| `/docs` | `…/book_restaurant/` | 直接就是網頁 |
+
+注意 Settings 有兩個：這裡說的是 repo 頁面最上面那排分頁的 Settings，不是右上角頭像裡的 Settings。
+
 ## 給家人用：下載 exe（Windows）
 
 ![下載與使用](docs/get-started.svg)
@@ -310,6 +321,8 @@ python -m unittest discover -s tests -v
 ```text
 .
 ├── README.md
+├── index.html                  把短網址轉到 docs/ 裡的手機版網頁
+├── .nojekyll                   告訴 GitHub Pages 照原樣放檔案
 ├── book_restaurant.py          主程式
 ├── booking_window.py           設定視窗和小抄
 ├── restaurants.py              38 家店的名單
@@ -322,7 +335,7 @@ python -m unittest discover -s tests -v
 │   └── workflows
 │       ├── build-exe.yml       打包 exe
 │       └── tests.yml           自動測試
-├── docs                        手機版網頁（GitHub Pages 放的就是這個資料夾）和 README 的圖
+├── docs                        手機版網頁和 README 的圖
 │   ├── index.html              手機版網頁
 │   ├── app.css                 網頁的樣式
 │   ├── app.js                  網頁的畫面：選店、小抄、複製
@@ -333,7 +346,7 @@ python -m unittest discover -s tests -v
 │   ├── icon-180.png
 │   ├── icon-192.png
 │   ├── icon-512.png
-│   ├── .nojekyll               告訴 GitHub Pages 照原樣放這個資料夾
+│   ├── .nojekyll               同上。GitHub Pages 改成只放 docs 資料夾時用得到
 │   ├── phone_page.png
 │   ├── banner.svg
 │   ├── steps.svg

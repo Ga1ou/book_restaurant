@@ -42,7 +42,7 @@ def read(*parts):
 
 
 class Page(HTMLParser):
-    """Collects the tags of docs/index.html as (name, {attribute: value}) pairs."""
+    """Collects the tags of an HTML file as (name, {attribute: value}) pairs."""
 
     def __init__(self):
         super().__init__()
@@ -150,7 +150,21 @@ class WebPageFilesTest(unittest.TestCase):
 
     def test_github_pages_serves_the_folder_as_it_is(self):
         # Without this empty file GitHub Pages runs the folder through Jekyll first.
+        # One in docs/ and one in the top folder: Pages can be set to publish either of them.
         self.assertTrue(os.path.isfile(os.path.join(DOCS, ".nojekyll")))
+        self.assertTrue(os.path.isfile(os.path.join(ROOT, ".nojekyll")))
+
+    def test_the_short_address_leads_to_the_page(self):
+        # When Pages publishes the top folder, the phone page sits at .../book_restaurant/docs/.
+        # index.html in the top folder sends .../book_restaurant/ there, so one address works either way.
+        door = Page()
+        door.feed(read("index.html"))
+        forwards = [each["content"] for each in door.all("meta") if each.get("http-equiv") == "refresh"]
+        self.assertEqual(forwards, ["0; url=docs/"])
+        self.assertEqual([each["href"] for each in door.all("a")], ["docs/"])   # for a browser that does not forward
+        self.assertEqual(door.all("script"), [])
+        self.assertEqual([each["href"] for each in door.all("link")], ["docs/"])
+        self.assertEqual(door.all("img"), [])
 
 
 class WebAnswersTest(unittest.TestCase):
@@ -274,8 +288,8 @@ class NothingPersonalInThePageTest(unittest.TestCase):
         restaurant_phones = {each["phone"] for each in restaurants.RESTAURANTS}
         files = [("docs", name) for name in sorted(os.listdir(DOCS))
                  if name.endswith((".html", ".js", ".css", ".webmanifest"))]
-        files += [("tools", "build_web.py"), ("tests", "web_values.js")]
-        self.assertGreaterEqual(len(files), 7)
+        files += [("index.html",), ("tools", "build_web.py"), ("tests", "web_values.js")]
+        self.assertGreaterEqual(len(files), 8)
         for parts in files:
             text = read(*parts)
             with self.subTest(file="/".join(parts)):
