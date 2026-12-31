@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="t">
+  <title id="t">一鍵訂餐廳</title>
+  <!-- The picture phones show on the home screen: a plate with a fork and a knife.
+       The plate stays inside the middle of the square, so a round mask cuts nothing off. -->
+  <rect width="512" height="512" fill="#B04F2C"/>
+  <circle cx="256" cy="256" r="150" fill="#FBF8F1"/>
+  <circle cx="256" cy="256" r="118" fill="none" stroke="#EBE3D3" stroke-width="8"/>
+  <g fill="none" stroke="#26231E" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M192 176 V224 Q192 250 214 250 Q236 250 236 224 V176"/>
+    <path d="M214 176 V250"/>
+    <path d="M214 250 V340"/>
+  </g>
+  <path d="M290 170 Q332 210 322 270 H290 Z" fill="#26231E" stroke="#26231E" stroke-width="8" stroke-linejoin="round"/>
+  <rect x="287" y="268" width="24" height="78" rx="12" fill="#26231E"/>
+</svg>

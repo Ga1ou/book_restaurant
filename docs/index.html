@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- The page may only load its own files and may not send anything anywhere. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>一鍵訂餐廳</title>
+<meta name="description" content="選餐廳、人數、日期、時間，給你一張訂位小抄和打開訂位頁的按鈕。最後送出由你自己按。">
+<meta name="theme-color" content="#B04F2C">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="訂餐廳">
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<!-- Screen 1: which restaurant, how many people, when -->
+<div class="page" id="form-view">
+  <header class="band">
+    <h1 tabindex="-1">一鍵訂餐廳</h1>
+    <p>選好按「下一步」，會給你一張小抄和打開訂位頁的按鈕。</p>
+  </header>
+  <main>
+    <div class="heading">
+      <h2>1　要訂哪一家</h2>
+      <span id="count"></span>
+    </div>
+    <section class="card">
+      <div class="segments" id="groups" role="group" aria-label="清單"></div>
+      <select id="restaurant" aria-label="餐廳"></select>
+      <ul class="chips" id="summary" aria-label="這家店"></ul>
+    </section>
+
+    <div class="heading">
+      <h2>2　幾位、什麼時候</h2>
+      <span>每家店開放訂位的天數不一樣</span>
+    </div>
+    <section class="card">
+      <div class="row"><label for="party">人數</label><select id="party"></select></div>
+      <div class="row"><label for="day">日期</label><select id="day"></select></div>
+      <div class="row"><label for="time">時間</label><select id="time"></select></div>
+    </section>
+
+    <p class="tip">按「下一步」會看到小抄。只能打電話的店，小抄上有撥電話的按鈕和一句可以照著講的話。</p>
+    <p class="small-print">這個網頁不會把你選的內容傳到任何地方。上次選的餐廳、人數、時間只記在這支手機的瀏覽器裡。姓名和電話請在訂位頁自己填，最後送出由你自己按。<br>電腦版和說明：<a href="https://github.com/Ga1ou/book_restaurant" target="_blank" rel="noopener noreferrer">GitHub 上的 book_restaurant</a></p>
+  </main>
+  <div class="bar">
+    <button type="button" class="button main" id="next">下一步：看小抄</button>
+  </div>
+</div>
+
+<!-- Screen 2: the cheat sheet -->
+<div class="page" id="sheet-view" hidden>
+  <header class="band">
+    <h1 tabindex="-1">訂位小抄</h1>
+    <p id="sheet-title"></p>
+  </header>
+  <main id="steps"></main>
+  <div class="bar">
+    <a class="button main" id="action" href="#sheet"></a>
+    <button type="button" class="button" id="back">上一步</button>
+    <a class="button" id="map" href="#sheet" target="_blank" rel="noopener noreferrer">看 Google 地圖</a>
+  </div>
+</div>
+
+<p class="quiet" id="said" aria-live="polite"></p>
+<noscript><p class="tip">這個網頁需要 JavaScript 才能用。請用手機內建的瀏覽器（Safari 或 Chrome）打開。</p></noscript>
+
+<script src="restaurants.js"></script>
+<script src="booking.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

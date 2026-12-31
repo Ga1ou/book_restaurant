@@ -6,6 +6,13 @@
 
 > 程式只開網頁和顯示小抄，不控制瀏覽器。選人數日期、填姓名電話、完成驗證、按送出都由你本人做。程式不繞過驗證，不會反覆重試搶位，也不問、不存你的姓名和電話。
 
+有兩種用法，名單和小抄是同一份：
+
+| 用什麼 | 怎麼開始 |
+| --- | --- |
+| 手機 | 用瀏覽器打開 **https://ga1ou.github.io/book_restaurant/** ，不用安裝。見[手機版](#手機版打開網址就能用)。 |
+| Windows 電腦 | 下載 `book_restaurant.exe`。見[給家人用](#給家人用下載-exewindows)。 |
+
 ## 它做了什麼
 
 ![四個步驟](docs/steps.svg)
@@ -115,6 +122,44 @@
 - **姓名、手機**：程式不問也不存，每次自己在網頁上輸入。
 - **送出**：一定是你自己按。
 
+## 手機版：打開網址就能用
+
+![手機版的三個畫面](docs/phone_page.png)
+
+手機不能執行 exe，所以另外做了一個網頁，放在 GitHub Pages（GitHub 免費幫 repo 放網頁的功能）。用手機的瀏覽器打開就能用，不用安裝：
+
+**https://ga1ou.github.io/book_restaurant/**
+
+| 步驟 | 誰做 | 說明 |
+| :-: | --- | --- |
+| 1 | 你 | 選餐廳、人數、日期、時間，按「下一步：看小抄」。 |
+| 2 | 網頁 | 顯示小抄：要選什麼、店家電話、一句可以複製的話。 |
+| 3 | 你 | 按最下面的大按鈕。有訂位頁的店會在新的分頁打開訂位頁；LINE 訂位的店會打開 LINE；只能打電話的店會直接撥號。 |
+| 4 | 你 | 在訂位頁填姓名、手機，完成驗證，自己按送出。要再看小抄，切回原來那一頁。 |
+
+和電腦版不一樣的地方：
+
+| | 電腦版 exe | 手機版網頁 |
+| --- | --- | --- |
+| 安裝 | 下載 exe | 不用，打開網址 |
+| 訂位頁什麼時候打開 | 按「開始」就打開，小抄在旁邊 | 先看小抄，再自己按「打開訂位頁」 |
+| 只能打電話的店 | 給電話和一句要說的話 | 多一顆撥電話的按鈕 |
+| 上次選的記在哪 | exe 旁邊的 `settings.ini` | 這支手機的瀏覽器裡 |
+
+### 加到手機主畫面
+
+加了之後手機桌面會多一個圖示，點下去就打開，不用再找網址。選單的名稱可能隨手機版本略有不同。
+
+- iPhone（Safari）：按下方的分享鈕，選「加入主畫面」。
+- Android（Chrome）：按右上角的「⋮」，選「加到主畫面」。
+
+### 網頁不會把資料傳出去
+
+- 網頁上只有餐廳名單和按鈕，沒有填姓名、電話的地方。
+- 網頁被設定成只能讀自己的檔案，自己不能對外傳送任何東西。這條規則寫在 `docs/index.html` 開頭（Content-Security-Policy），由瀏覽器負責擋。
+- 上次選的餐廳、人數、星期幾、時間記在手機瀏覽器裡，不會離開手機。清除瀏覽資料就沒了。
+- 按鈕打開的訂位頁、LINE、Google 地圖是別人的網站，在那裡填的資料由它們各自處理。
+
 ## 給家人用：下載 exe（Windows）
 
 ![下載與使用](docs/get-started.svg)
@@ -173,7 +218,17 @@ python book_restaurant.py --list
 | `cid` | 這家店在 Google 地圖的編號，用來打開它的地圖頁。 |
 | `hint` | 可以不填。填了會顯示在小抄第一步下面。 |
 
-改完跑一次測試，測試會檢查每一筆有沒有填完整。
+改完跑下面兩行。第一行把名單抄一份給手機版網頁用（寫到 `docs/restaurants.js`），第二行跑測試。測試會檢查每一筆有沒有填完整；忘了跑第一行，測試會失敗並提醒你。
+
+```bash
+# Copy the list to the phone page
+python tools/build_web.py
+
+# Run the tests
+python -m unittest discover -s tests -v
+```
+
+推到 `main` 之後，手機版網頁過幾分鐘就是新名單。exe 要發新版才會換。
 
 ## 發布新版 exe
 
@@ -210,8 +265,13 @@ git push origin v1.0.1
 - 名單是當天從兩份 Google 地圖清單讀到的，共 38 家。電話和訂位連結取自每家店的 Google 地圖頁面，少數取自店家自己的網站。
 - OpenTable 兩家：網址帶的人數、日期、時間，網頁上確實顯示出來。
 - 在瀏覽器實際打開、店名對得上的訂位連結：Google 訂位 5 家、OpenTable 2 家、Oddle 1 家、店家網站 2 家、inline 2 家（金禾 忠義店、de nuit）。
+- 手機版網頁：在這台電腦上用手機大小的畫面（寬 375、高 812）實際點過。切換清單、選店、改人數日期時間、按「下一步」看小抄、按「複製」（按鈕會變成「已複製」）都正常。按「上一步」或瀏覽器的返回鍵會回到選擇畫面，選的內容還在。在小抄畫面重新整理，小抄還在。
+- 手機版三種小抄（訂位頁、LINE、電話）都開過，上面那張圖就是當時的畫面。大按鈕連到的網址逐一和電腦版比對過（自動測試，38 家都比）：有訂位頁的店是同一個網址，只能打電話的店是 `tel:` 加這家店的電話。
 
 還沒有實際跑過的：
+
+- 手機版沒有在真的手機上點過。撥號、跳到 LINE、訂位頁開在新的分頁、加到主畫面，都只確認了按鈕連到正確的網址。
+- `https://ga1ou.github.io/book_restaurant/` 要等這個 repo 開了 GitHub Pages 才打得開，開了之後的畫面還沒確認。
 
 - 其餘 12 家 inline 連結沒有逐一打開核對。連續打開幾家之後，inline 會要求先通過它的人機驗證，就沒有再試。
 - LINE 兩家只確認連結會通到 LINE，沒有加入，也沒有傳訊息。
@@ -224,6 +284,8 @@ git push origin v1.0.1
 - 時間清單固定是 11:00 到 21:30，不是每家店真正的營業時間。
 - 名單寫在程式裡。店家換訂位網站、換電話或歇業，要改 `restaurants.py` 再發新版。
 - 小抄是照你在視窗裡選的內容顯示的，它不知道網頁上實際選了什麼，送出前請自己再看一次。
+- 手機版的訂位頁開在另一個分頁，小抄留在原來那一頁，要自己切回來看。
+- 手機版的名單跟著 `main` 走，推上去之後手機可能還會看到舊名單幾分鐘。
 
 ## 測試
 
@@ -233,6 +295,15 @@ python -m unittest discover -s tests -v
 ```
 
 涵蓋不需要瀏覽器的部分：名單每一筆是否完整、可選的日期、設定檔的讀寫和檢查、每種店會打開哪個網址、小抄的內容、按「上一步」會回到視窗重選、程式碼裡沒有手機號碼和 Email。每次推到 `main` 或開 PR，GitHub Actions 會自動跑。
+
+手機版網頁的測試在 `tests/test_web_page.py`：
+
+- 網頁用的名單（`docs/restaurants.js`）和 `restaurants.py` 一樣，沒有忘記更新。
+- 38 家店在網頁上會打開的網址、可選的日期、要說的那句話，和 exe 算出來的一樣。
+- 網頁只載入自己的檔案，沒有任何會對外傳送資料的寫法。
+- 網頁裡沒有手機號碼和 Email。
+
+第二項要用 Node.js（在瀏覽器以外執行 JavaScript 的程式）把網頁的程式跑一遍。電腦上沒裝 Node.js 時這幾個測試會自動略過；GitHub Actions 上一定會跑。
 
 ## 檔案
 
@@ -251,7 +322,19 @@ python -m unittest discover -s tests -v
 │   └── workflows
 │       ├── build-exe.yml       打包 exe
 │       └── tests.yml           自動測試
-├── docs
+├── docs                        手機版網頁（GitHub Pages 放的就是這個資料夾）和 README 的圖
+│   ├── index.html              手機版網頁
+│   ├── app.css                 網頁的樣式
+│   ├── app.js                  網頁的畫面：選店、小抄、複製
+│   ├── booking.js              網頁的規則：要打開哪個網址、小抄寫什麼
+│   ├── restaurants.js          給網頁用的名單，由 tools/build_web.py 產生，不要手改
+│   ├── app.webmanifest         加到主畫面時的名稱和圖示
+│   ├── icon.svg
+│   ├── icon-180.png
+│   ├── icon-192.png
+│   ├── icon-512.png
+│   ├── .nojekyll               告訴 GitHub Pages 照原樣放這個資料夾
+│   ├── phone_page.png
 │   ├── banner.svg
 │   ├── steps.svg
 │   ├── three-kinds.svg
@@ -260,8 +343,12 @@ python -m unittest discover -s tests -v
 │   ├── cheat_sheet.png
 │   ├── cheat_sheet_phone.png
 │   └── cheat_sheet_line.png
+├── tools
+│   └── build_web.py            把 restaurants.py 的名單抄給手機版網頁
 └── tests
-    └── test_book_restaurant.py
+    ├── test_book_restaurant.py
+    ├── test_web_page.py        手機版網頁的測試
+    └── web_values.js           測試用：把網頁算出來的結果印出來
 ```
 
 只存在你的電腦上、不進 git 的檔案：

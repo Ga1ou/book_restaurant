@@ -1,0 +1,16 @@
+{
+  "name": "一鍵訂餐廳",
+  "short_name": "訂餐廳",
+  "description": "選餐廳、人數、日期、時間，給你一張訂位小抄和打開訂位頁的按鈕。",
+  "lang": "zh-Hant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F5F0E6",
+  "theme_color": "#B04F2C",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

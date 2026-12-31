@@ -1,6 +1,8 @@
 # Run the tests in tests/ on every push to main and every pull request.
 # They cover the parts that need no browser and no window: the restaurant list,
 # the dates, the settings file, which page gets opened and what the cheat sheet says.
+# The phone page in docs/ is checked too: tests/test_web_page.py runs docs/booking.js
+# with the Node that comes with the runner and compares it with the Python script.
 name: Tests
 
 on:
