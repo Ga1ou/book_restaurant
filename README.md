@@ -206,7 +206,7 @@ git push origin v1.0.1
 
 - 設定視窗和三種小抄（訂位頁、LINE、電話）都實際開過，上面的截圖就是當時的畫面。
 - 小抄上的「上一步」實際按過：會回到選餐廳的視窗，上次選的餐廳、人數、時間都還在。
-- GitHub Actions 打包的 `v1.0.0`：從 Releases 下載 `book_restaurant.exe`，SHA-256 檢查碼和一起發布的 `.sha256` 相同，直接執行會跳出設定視窗。
+- GitHub Actions 打包的 `v1.1.0`：從 Releases 下載 `book_restaurant.exe`，SHA-256 檢查碼和一起發布的 `.sha256` 相同。直接執行會跳出設定視窗；按「開始」跳出小抄，再按小抄上的「上一步」會回到設定視窗。
 - 名單是當天從兩份 Google 地圖清單讀到的，共 38 家。電話和訂位連結取自每家店的 Google 地圖頁面，少數取自店家自己的網站。
 - OpenTable 兩家：網址帶的人數、日期、時間，網頁上確實顯示出來。
 - 在瀏覽器實際打開、店名對得上的訂位連結：Google 訂位 5 家、OpenTable 2 家、Oddle 1 家、店家網站 2 家、inline 2 家（金禾 忠義店、de nuit）。
